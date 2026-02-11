@@ -1,6 +1,17 @@
-import { User, ChevronRight, Bell, Moon, Shield, HelpCircle } from "lucide-react";
+import { User, ChevronRight, Bell, Moon, Shield, HelpCircle, LogOut } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
+import { useProfile } from "@/hooks/useProfile";
+import { useHabits } from "@/hooks/useHabits";
 
 const ProfileView = () => {
+  const { signOut } = useAuth();
+  const { profile } = useProfile();
+  const { totalHabits, bestStreak } = useHabits();
+
+  const memberSince = profile?.created_at
+    ? new Date(profile.created_at).toLocaleDateString("pt-BR", { month: "short", year: "numeric" })
+    : "";
+
   const menuItems = [
     { icon: Bell, label: "Notificações e lembretes" },
     { icon: Moon, label: "Aparência" },
@@ -10,32 +21,25 @@ const ProfileView = () => {
 
   return (
     <div className="space-y-5">
-      {/* Avatar */}
       <div className="glass-card rounded-2xl p-6 flex flex-col items-center text-center">
         <div className="h-20 w-20 rounded-full bg-primary/10 flex items-center justify-center mb-3">
           <User size={32} className="text-primary" />
         </div>
-        <h3 className="text-lg font-bold text-foreground">Seu Perfil</h3>
-        <p className="text-xs text-muted-foreground">Membro desde fev 2026</p>
+        <h3 className="text-lg font-bold text-foreground">{profile?.name || "Seu Perfil"}</h3>
+        <p className="text-xs text-muted-foreground">Membro desde {memberSince}</p>
         <div className="mt-3 flex gap-4">
           <div className="text-center">
-            <p className="text-lg font-bold text-foreground">28</p>
-            <p className="text-[10px] text-muted-foreground">Dias ativos</p>
-          </div>
-          <div className="h-8 w-px bg-border" />
-          <div className="text-center">
-            <p className="text-lg font-bold text-foreground">6</p>
+            <p className="text-lg font-bold text-foreground">{totalHabits}</p>
             <p className="text-[10px] text-muted-foreground">Hábitos</p>
           </div>
           <div className="h-8 w-px bg-border" />
           <div className="text-center">
-            <p className="text-lg font-bold text-foreground">12</p>
+            <p className="text-lg font-bold text-foreground">{bestStreak}</p>
             <p className="text-[10px] text-muted-foreground">Melhor streak</p>
           </div>
         </div>
       </div>
 
-      {/* Menu */}
       <div className="glass-card rounded-2xl overflow-hidden">
         {menuItems.map(({ icon: Icon, label }, i) => (
           <button
@@ -51,7 +55,15 @@ const ProfileView = () => {
         ))}
       </div>
 
-      {/* Premium CTA */}
+      {/* Logout */}
+      <button
+        onClick={signOut}
+        className="flex w-full items-center justify-center gap-2 rounded-2xl border border-destructive/20 bg-destructive/5 px-5 py-4 text-sm font-medium text-destructive transition-all hover:bg-destructive/10 active:scale-[0.98]"
+      >
+        <LogOut size={18} />
+        Sair da conta
+      </button>
+
       <div className="rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/20 p-5 text-center">
         <p className="text-sm font-bold text-foreground mb-1">✨ Florescer Premium</p>
         <p className="text-xs text-muted-foreground mb-3">
