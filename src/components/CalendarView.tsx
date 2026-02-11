@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useCompletedDays } from "@/hooks/useCompletedDays";
 
 const CalendarView = () => {
   const [currentDate, setCurrentDate] = useState(new Date());
@@ -8,6 +9,8 @@ const CalendarView = () => {
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();
 
+  const completedDays = useCompletedDays(year, month);
+
   const firstDay = new Date(year, month, 1).getDay();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
 
@@ -15,9 +18,6 @@ const CalendarView = () => {
     "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
     "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
   ];
-
-  // Simulated completed days
-  const completedDays = [1, 2, 3, 5, 6, 7, 8, 9];
 
   const prevMonth = () => setCurrentDate(new Date(year, month - 1, 1));
   const nextMonth = () => setCurrentDate(new Date(year, month + 1, 1));
